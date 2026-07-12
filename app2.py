@@ -4,56 +4,49 @@ import joblib
 
 app = Flask(__name__)
 
-# Load only the trained pipeline model
 model = joblib.load("logistic_model.pkl")
 
 
-@app.route('/')
+@app.route("/")
 def home():
     return render_template("index.html")
 
 
-@app.route('/predict', methods=['POST'])
+@app.route("/predict", methods=["POST"])
 def predict():
 
-    # Values from HTML
-    dosage = float(request.form["dosage"])
-    price = float(request.form["price"])
-
-    # Input dataframe (29 features expected by the pipeline)
     input_data = pd.DataFrame({
-        'Dosage_mg': [dosage],
-        'Price_Per_Unit': [price],
-        'Production_Cost': [15],
-        'Marketing_Spend': [50],
-        'Clinical_Trial_Phase': [3],
-        'Side_Effect_Severity_Score': [4],
-        'Abuse_Potential_Score': [2],
-        'Prescription_Rate': [70],
-        'Hospital_Distribution_Percentage': [40],
-        'Pharmacy_Distribution_Percentage': [50],
-        'Annual_Sales_Volume': [100000],
-        'Regulatory_Risk_Score': [3],
-        'Approval_Time_Months': [12],
-        'Patent_Duration_Years': [10],
-        'R&D_Investment_Million': [5],
-        'Competitor_Count': [8],
-        'Recall_History_Count': [0],
-        'Adverse_Event_Reports': [5],
-        'Drug_Form': ['Tablet'],
-        'Therapeutic_Class': ['Antibiotic'],
-        'Manufacturing_Region': ['North'],
-        'Requires_Cold_Storage': ['No'],
-        'OTC_Flag': ['Yes'],
-        'High_Risk_Substance': ['No'],
-        'Insurance_Coverage_Percentage': [80],
-        'Export_Percentage': [25],
-        'Online_Sales_Percentage': [30],
-        'Brand_Reputation_Score': [8],
-        'Doctor_Recommendation_Rate': [85]
+        "Dosage_mg":[float(request.form["Dosage_mg"])],
+        "Price_Per_Unit":[float(request.form["Price_Per_Unit"])],
+        "Production_Cost":[float(request.form["Production_Cost"])],
+        "Marketing_Spend":[float(request.form["Marketing_Spend"])],
+        "Clinical_Trial_Phase":[int(request.form["Clinical_Trial_Phase"])],
+        "Side_Effect_Severity_Score":[int(request.form["Side_Effect_Severity_Score"])],
+        "Abuse_Potential_Score":[int(request.form["Abuse_Potential_Score"])],
+        "Prescription_Rate":[float(request.form["Prescription_Rate"])],
+        "Hospital_Distribution_Percentage":[float(request.form["Hospital_Distribution_Percentage"])],
+        "Pharmacy_Distribution_Percentage":[float(request.form["Pharmacy_Distribution_Percentage"])],
+        "Annual_Sales_Volume":[float(request.form["Annual_Sales_Volume"])],
+        "Regulatory_Risk_Score":[int(request.form["Regulatory_Risk_Score"])],
+        "Approval_Time_Months":[float(request.form["Approval_Time_Months"])],
+        "Patent_Duration_Years":[float(request.form["Patent_Duration_Years"])],
+        "R&D_Investment_Million":[float(request.form["R&D_Investment_Million"])],
+        "Competitor_Count":[int(request.form["Competitor_Count"])],
+        "Recall_History_Count":[int(request.form["Recall_History_Count"])],
+        "Adverse_Event_Reports":[int(request.form["Adverse_Event_Reports"])],
+        "Insurance_Coverage_Percentage":[float(request.form["Insurance_Coverage_Percentage"])],
+        "Export_Percentage":[float(request.form["Export_Percentage"])],
+        "Online_Sales_Percentage":[float(request.form["Online_Sales_Percentage"])],
+        "Brand_Reputation_Score":[float(request.form["Brand_Reputation_Score"])],
+        "Doctor_Recommendation_Rate":[float(request.form["Doctor_Recommendation_Rate"])],
+        "Drug_Form":[request.form["Drug_Form"]],
+        "Therapeutic_Class":[request.form["Therapeutic_Class"]],
+        "Manufacturing_Region":[request.form["Manufacturing_Region"]],
+        "Requires_Cold_Storage":[request.form["Requires_Cold_Storage"]],
+        "OTC_Flag":[request.form["OTC_Flag"]],
+        "High_Risk_Substance":[request.form["High_Risk_Substance"]]
     })
 
-    # Pipeline handles preprocessing automatically
     prediction = model.predict(input_data)
 
     return render_template(
