@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Drug Classification</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Drug Classification System</h1>
+
+<form action="/predict" method="POST">
+
+<label>Dosage (mg)</label>
+
+<input type="number"
+name="dosage"
+step="0.01"
+required>
+
+<label>Price Per Unit</label>
+
+<input type="number"
+name="price"
+step="0.01"
+required>
+
+<button type="submit">
+
+Predict
+
+</button>
+
+</form>
+
+<div class="result">
+
+{{ prediction_text }}
+
+</div>
+
+</div>
+
+</body>
+
+</html>
